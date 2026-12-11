@@ -55,7 +55,7 @@ configure_package_config_file(
   "${PROJECT_SOURCE_DIR}/cmake/drekar-launch-process-cpp-config.cmake.in"
   "${PROJECT_BINARY_DIR}/drekar-launch-process-cpp-config.cmake"
   INSTALL_DESTINATION "${CONFIG_EXPORT_DIR}"
-  PATH_VARS CMAKE_INSTALL_INCLUDEDIR CMAKE_INSTALL_LIBDIR CONFIG_EXPORT_DIR BUILD_SHARED_LIBS)
+  PATH_VARS CMAKE_INSTALL_INCLUDEDIR CMAKE_INSTALL_LIBDIR CONFIG_EXPORT_DIR)
 unset(EXPORT_TARGETS)
 
 write_basic_package_version_file(
