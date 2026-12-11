@@ -13,6 +13,9 @@ set_and_check(DREKAR_LAUNCH_PROCESS_CPP_LIBRARY_DIR "@PACKAGE_CMAKE_INSTALL_LIBD
 # Are we building shared libraries?
 set(DREKAR_LAUNCH_PROCESS_CPP_SHARED_LIBS_BUILT "@PACKAGE_BUILD_SHARED_LIBS@")
 
+include(CMakeFindDependencyMacro)
+find_dependency(Threads)
+
 # Our library dependencies (contains definitions for IMPORTED targets)
 include(${CMAKE_CURRENT_LIST_DIR}/drekar-launch-process-cpp-targets.cmake)
 

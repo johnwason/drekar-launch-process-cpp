@@ -22,6 +22,11 @@ else()
 endif()
 
 add_library(${PROJECT_NAME} ${SRCS})
+
+# The POSIX implementation starts a thread. With glibc older than 2.34, programs linking the library fail with
+# "undefined reference to pthread_create" unless the thread library is linked. PUBLIC: a static library passes it on.
+find_package(Threads REQUIRED)
+target_link_libraries(${PROJECT_NAME} PUBLIC Threads::Threads)
 target_include_directories(${PROJECT_NAME} PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
                                             $<INSTALL_INTERFACE:include>)
 

@@ -40,6 +40,27 @@ jobs:
     - name: test
       run: |
         python -m drekar_launch --config=test/drekar-launch/drekar-launch.yaml
+  # glibc older than 2.34 has pthread_create in libpthread: programs linking the library fail if the thread library
+  # is not linked. Linking the test programs is the check.
+  ubuntu_2004_link_test:
+    runs-on: ubuntu-latest
+    container: ubuntu:20.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shared: [ON, OFF]
+    steps:
+    - uses: actions/checkout@v4
+    - name: apt
+      env:
+        DEBIAN_FRONTEND: noninteractive
+      run: |
+        apt-get update
+        apt-get install -y --no-install-recommends build-essential cmake
+    - name: build
+      run: |
+        cmake -S . -B build -DBUILD_TESTING=ON -DBUILD_SHARED_LIBS=${{ matrix.shared }}
+        cmake --build build
   windows_test:
     runs-on: windows-latest
     steps:
